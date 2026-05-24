@@ -1,0 +1,179 @@
+﻿/* ================================
+   DARK THEME (default)
+================================ */
+body {
+  background: #0d0d16 !important;
+  color: #e4e4f0 !important;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ================================
+   LIGHT THEME
+================================ */
+[data-theme="light"] body {
+  background: #f0f4f8 !important;
+  color: #1e293b !important;
+}
+
+[data-theme="light"] .bg-dark {
+  background-color: #ffffff !important;
+}
+
+[data-theme="light"] .bg-black {
+  background-color: #f8fafc !important;
+}
+
+[data-theme="light"] .border-secondary {
+  border-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] .border-end {
+  border-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] .border-bottom {
+  border-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] .border-top {
+  border-color: #e2e8f0 !important;
+}
+
+/* Sidebar */
+[data-theme="light"] nav.d-flex.flex-column {
+  background-color: #ffffff !important;
+  border-right: 1px solid #e2e8f0 !important;
+}
+
+[data-theme="light"] .text-white {
+  color: #1e293b !important;
+}
+
+[data-theme="light"] .text-secondary {
+  color: #64748b !important;
+}
+
+[data-theme="light"] .text-muted {
+  color: #94a3b8 !important;
+}
+
+/* Cards */
+[data-theme="light"] .card {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
+}
+
+/* Table */
+[data-theme="light"] .table-dark {
+  --bs-table-bg: #ffffff;
+  --bs-table-color: #1e293b;
+  --bs-table-hover-bg: #f8fafc;
+  --bs-table-border-color: #e2e8f0;
+  --bs-table-striped-bg: #f8fafc;
+}
+
+[data-theme="light"] .table-dark td,
+[data-theme="light"] .table-dark th {
+  color: #1e293b !important;
+  border-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] .table-dark thead tr {
+  background-color: #f1f5f9 !important;
+}
+
+/* Topbar and header areas */
+[data-theme="light"] .sticky-top.bg-dark {
+  background-color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
+}
+
+[data-theme="light"] .px-4.py-2.bg-dark {
+  background-color: #f8fafc !important;
+}
+
+/* Form inputs */
+[data-theme="light"] .form-control,
+[data-theme="light"] .form-select {
+  background-color: #f8fafc !important;
+  color: #1e293b !important;
+  border-color: #cbd5e1 !important;
+}
+
+[data-theme="light"] .form-control:focus,
+[data-theme="light"] .form-select:focus {
+  background-color: #ffffff !important;
+  border-color: #2563eb !important;
+}
+
+/* Modals */
+[data-theme="light"] .modal-content {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+[data-theme="light"] .modal-header {
+  border-color: #e2e8f0 !important;
+  background-color: #f8fafc !important;
+}
+
+[data-theme="light"] .modal-footer {
+  border-color: #e2e8f0 !important;
+  background-color: #f8fafc !important;
+}
+
+[data-theme="light"] .modal-title {
+  color: #1e293b !important;
+}
+
+/* Buttons */
+[data-theme="light"] .btn-outline-secondary {
+  color: #475569 !important;
+  border-color: #cbd5e1 !important;
+}
+
+[data-theme="light"] .btn-outline-secondary:hover {
+  background-color: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+[data-theme="light"] .btn-close-white {
+  filter: none !important;
+}
+
+/* Nav items in sidebar */
+[data-theme="light"] .btn-outline-secondary.border-0.text-secondary {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .btn-outline-secondary.border-0.text-secondary:hover {
+  background-color: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+/* User chip in sidebar */
+[data-theme="light"] .bg-black.bg-opacity-25 {
+  background-color: #f1f5f9 !important;
+}
+
+/* Page background */
+[data-theme="light"] .d-flex[style*="background: rgb(13, 13, 22)"],
+[data-theme="light"] .d-flex[style*="background:#0d0d16"] {
+  background: #f0f4f8 !important;
+}
+
+/* Toasts in light mode */
+[data-theme="light"] .toast {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+/* Pre / code blocks */
+[data-theme="light"] pre {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  color: #2563eb !important;
+}
