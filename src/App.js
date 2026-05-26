@@ -15,26 +15,24 @@ export default function App() {
   const { user, isAdmin } = useAuth() || {};
   const { addToast } = useToast() || {};
 
-  const [activePage, setActivePage]     = useState("tickets");
-  const [tickets, setTickets]           = useState([]);
+  const [activePage, setActivePage]         = useState("tickets");
+  const [tickets, setTickets]               = useState([]);
   const [ticketsLoading, setTicketsLoading] = useState(false);
-  const [createOpen, setCreateOpen]     = useState(false);
-  const [viewTicketId, setViewTicketId] = useState(null);
-  const [editTicket, setEditTicket]     = useState(null);
+  const [createOpen, setCreateOpen]         = useState(false);
+  const [viewTicketId, setViewTicketId]     = useState(null);
+  const [editTicket, setEditTicket]         = useState(null);
 
-  // Theme state — single source of truth
   const [darkMode, setDarkMode] = useState(
     () => localStorage.getItem("theme") !== "light"
   );
 
-  // Apply theme on mount
   useEffect(() => {
     applyTheme(darkMode);
   }, []);
 
   const applyTheme = (isDark) => {
     document.body.style.background = isDark ? "#0d0d16" : "#f0f4f8";
-    document.body.style.color = isDark ? "#e2e8f0" : "#1e293b";
+    document.body.style.color      = isDark ? "#e2e8f0" : "#1e293b";
     document.body.style.transition = "background 0.3s, color 0.3s";
   };
 
@@ -66,7 +64,10 @@ export default function App() {
   }, [user, isAdmin]);
 
   const handleDelete = useCallback(async (id) => {
-    if (!isAdmin) { if (addToast) addToast("Only Admins can delete.", "error"); return; }
+    if (!isAdmin) {
+      if (addToast) addToast("Only Admins can delete.", "error");
+      return;
+    }
     if (!window.confirm("Delete ticket #" + id + "?")) return;
     try {
       await ticketApi.delete(id);
@@ -78,7 +79,7 @@ export default function App() {
   }, [addToast, loadTickets, isAdmin]);
 
   const handleNavigate = (page) => {
-    if (page === "create") { setCreateOpen(true); return; }
+    if (page === "create")               { setCreateOpen(true); return; }
     if (page === "dashboard" && !isAdmin) return;
     setActivePage(page);
   };
@@ -91,9 +92,8 @@ export default function App() {
   };
   const { title, subtitle } = PAGE_META[activePage] || PAGE_META.tickets;
 
-  // Theme colors passed as object to all components
   const T = {
-    dark: darkMode,
+    dark:     darkMode,
     pageBg:   darkMode ? "#0d0d16"  : "#f0f4f8",
     sideBg:   darkMode ? "#0f172a"  : "#ffffff",
     topBg:    darkMode ? "#0f172a"  : "#ffffff",

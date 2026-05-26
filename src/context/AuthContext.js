@@ -6,6 +6,7 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser]       = useState(() => localStorage.getItem('username') || null);
   const [token, setToken]     = useState(() => localStorage.getItem('jwt_token') || null);
+  const [isAdmin, setIsAdmin] = useState(() => localStorage.getItem('role') === 'ADMIN');
   const [loading, setLoading] = useState(false);
   const [error, setError]     = useState('');
 
@@ -29,11 +30,11 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  const register = useCallback(async (username, password) => {
+  const register = useCallback(async (email, username, password, role) => {
     setLoading(true);
     setError('');
     try {
-      const res = await authApi.register({ username, password });
+      const res = await authApi.register({ email, username, password, role });
       return { success: true, message: res.data };
     } catch (e) {
       const msg = e.response?.data || 'Registration failed.';
@@ -47,14 +48,16 @@ export function AuthProvider({ children }) {
   const logout = useCallback(() => {
     localStorage.removeItem('jwt_token');
     localStorage.removeItem('username');
+    localStorage.removeItem('role');
     setToken(null);
     setUser(null);
+    setIsAdmin(false);
   }, []);
 
   const clearError = useCallback(() => setError(''), []);
 
   return (
-    <AuthContext.Provider value={{ user, token, loading, error, login, register, logout, clearError }}>
+    <AuthContext.Provider value={{ user, token, isAdmin, loading, error, login, register, logout, clearError }}>
       {children}
     </AuthContext.Provider>
   );
